@@ -7,3 +7,4 @@ __pycache__/
 model/*.joblib
 model/metrics.json
 data/urls.csv
+teamiusproject/

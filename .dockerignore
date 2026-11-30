@@ -21,3 +21,4 @@ data/
 *.log
 scratch*
 test_xai_scratch.py
+teamiusproject/

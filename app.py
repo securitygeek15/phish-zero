@@ -49,6 +49,13 @@ def load_model():
     return _model_bundle
 
 
+# Preload model on startup when available for fast worker initialization
+try:
+    load_model()
+except Exception:
+    app.logger.warning("Initial model preloading deferred or failed.")
+
+
 def normalize_url(value):
     """Validate a submitted URL and return its display URL and hostname."""
     if not isinstance(value, str) or not value.strip():
