@@ -6,5 +6,4 @@ __pycache__/
 .DS_Store
 model/*.joblib
 model/metrics.json
-data/urls.csv
 teamiusproject/
