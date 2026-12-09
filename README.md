@@ -39,6 +39,7 @@ source .venv/bin/activate  # On Windows: .\.venv\Scripts\Activate.ps1
 
 # Install dependencies and start
 pip install -r requirements.txt
+python train.py
 python app.py
 ```
 
