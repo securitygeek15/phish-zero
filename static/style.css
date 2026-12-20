@@ -3990,3 +3990,153 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   ACCESSIBILITY, SIMPLICITY & LAYOUT STABILITY FIXES
+   ========================================================================== */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 9999;
+  background: var(--inverse-bg);
+  color: var(--inverse-text);
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.pill-icon:empty {
+  display: none;
+}
+
+/* Prevent fixed-height topbar overflow and allow clean wrapping */
+.topbar {
+  height: auto;
+  min-height: 64px;
+  padding: 12px 20px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nav-telemetry {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Prevent grid/flex children from overflowing their parent divs */
+.radar-layout > *,
+.diff-columns-grid > *,
+.diagnostics-grid > *,
+.batch-summary-row > *,
+.target-label-bar > *,
+.graph-header > *,
+.soc-ir-header > *,
+.mitre-header > *,
+.mutation-header > *,
+.entropy-header > * {
+  min-width: 0;
+}
+
+.target-label-bar,
+.graph-header,
+.soc-ir-header,
+.mitre-header,
+.mutation-header,
+.entropy-header,
+.homoglyph-head-meta {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.soc-ir-tabs,
+.graph-tabs {
+  flex-wrap: wrap;
+}
+
+/* Semantic button reset for batch-legend-card */
+button.batch-legend-card {
+  font: inherit;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+}
+
+/* Improve micro-label readability */
+.diag-kicker,
+.diag-sub,
+.mut-lbl,
+.diff-subheading,
+.mitre-tactic,
+.mitre-desc {
+  font-size: 11px;
+}
+
+/* Light theme contrast fixes for hardcoded dark colors */
+[data-theme="light"] .mitre-id,
+[data-theme="light"] .mut-val {
+  color: var(--text-pure);
+}
+
+[data-theme="light"] .diff-url {
+  background: var(--bg-surface);
+  color: var(--text-pure);
+  border: 1px solid var(--border-subtle);
+}
+
+[data-theme="light"] .diff-column,
+[data-theme="light"] .mut-metric-card,
+[data-theme="light"] .benchmark-controls-bar {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+/* Responsive fixes for broken/crowded mobile divs */
+@media (max-width: 768px) {
+  .topbar {
+    height: auto;
+    padding: 12px 14px;
+    margin-bottom: 28px;
+  }
+
+  .console-input-wrap {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  #url-input {
+    flex: 1 1 180px;
+  }
+
+  .qr-action-btn,
+  .submit-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .radar-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .vector-cards-grid,
+  .batch-legend-grid {
+    grid-template-columns: 1fr;
+  }
+}

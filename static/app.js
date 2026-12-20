@@ -1451,7 +1451,7 @@ const HomoglyphMatrix = (() => {
 
       const tdStatus = document.createElement("td");
       if (isImpostor) {
-        tdStatus.innerHTML = `<span style="color:#ef4444;font-weight:700;">⚠ IMPOSTOR (${confusable.script})</span>`;
+        tdStatus.innerHTML = `<span style="color:#ef4444;font-weight:700;">IMPOSTOR (${confusable.script})</span>`;
       } else if (!isAscii) {
         tdStatus.innerHTML = `<span style="color:#f59e0b;">NON-ASCII</span>`;
       } else {
@@ -1489,10 +1489,10 @@ const HomoglyphMatrix = (() => {
       const distinctScripts = Object.keys(scriptCounts);
       if (impostorCount > 0) {
         integrityPill.className = "homoglyph-pill threat";
-        integrityPill.textContent = `🚨 ${impostorCount} OPTICAL IMPOSTOR${impostorCount === 1 ? "" : "S"} (MIXED SCRIPT)`;
+        integrityPill.textContent = `${impostorCount} OPTICAL IMPOSTOR${impostorCount === 1 ? "" : "S"} (MIXED SCRIPT)`;
       } else if (distinctScripts.length > 1) {
         integrityPill.className = "homoglyph-pill threat";
-        integrityPill.textContent = `⚠ MULTI-SCRIPT (${distinctScripts.join(" + ")})`;
+        integrityPill.textContent = `MULTI-SCRIPT (${distinctScripts.join(" + ")})`;
       } else if (hasNonAscii) {
         integrityPill.className = "homoglyph-pill threat";
         integrityPill.textContent = "IDN NON-ASCII ENCODED";
@@ -1632,10 +1632,10 @@ const HomoglyphMatrix = (() => {
         scoreBadge.textContent = "100% IDENTICAL CANONICAL";
       } else if (simPercent >= 88) {
         scoreBadge.className = "glyph-match-badge threat";
-        scoreBadge.textContent = `🚨 ${simPercent}% OPTICAL MATCH // ACTIVE IMPOSTOR`;
+        scoreBadge.textContent = `${simPercent}% OPTICAL MATCH // ACTIVE IMPOSTOR`;
       } else if (simPercent >= 50) {
         scoreBadge.className = "glyph-match-badge threat";
-        scoreBadge.textContent = `⚠ ${simPercent}% PARTIAL HOMOGLYPH`;
+        scoreBadge.textContent = `${simPercent}% PARTIAL HOMOGLYPH`;
       } else {
         scoreBadge.className = "glyph-match-badge clean";
         scoreBadge.textContent = `${simPercent}% DISTINCT GLYPH`;
@@ -3708,7 +3708,7 @@ const ModelBenchmarkViewer = (() => {
         const tdStatus = document.createElement("td");
         tdStatus.style.fontWeight = "700";
         tdStatus.style.color = passed ? "#10b981" : "#ef4444";
-        tdStatus.textContent = passed ? "✓ PASS" : "✗ MISMATCH";
+        tdStatus.textContent = passed ? "PASS" : "MISMATCH";
 
         tr.append(tdCat, tdHost, tdExp, tdAct, tdLat, tdStatus);
         if (tbody) tbody.appendChild(tr);
@@ -4551,10 +4551,10 @@ const ThemeManager = (() => {
     document.body.classList.toggle("theme-light", isLight);
 
     if (themeIcon) {
-      themeIcon.textContent = isLight ? "🌙" : "☀️";
+      themeIcon.textContent = "";
     }
     if (themeText) {
-      themeText.textContent = isLight ? "dark" : "light";
+      themeText.textContent = isLight ? "dark mode" : "light mode";
     }
 
     if (toggleBtn) {
