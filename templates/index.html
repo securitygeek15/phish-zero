@@ -28,11 +28,12 @@
   </script>
 </head>
 <body class="theme-monochrome">
+  <a href="#url-input" class="skip-link">Skip to URL scanner</a>
   <div class="ambient-grid" aria-hidden="true"></div>
   <div class="ambient-glow" aria-hidden="true"></div>
 
   <div class="app-shell">
-    <!-- GLASSMORPHIC TOPBAR -->
+    <!-- TOPBAR -->
     <header class="topbar">
       <div class="brand-group">
         <a class="nav-brand-link" href="/" aria-label="phish-zero home">
@@ -41,32 +42,28 @@
         </a>
       </div>
 
-      <div class="nav-telemetry">
+      <nav class="nav-telemetry" aria-label="Primary utilities">
         <button type="button" id="theme-toggle-btn" class="glass-pill-btn" title="Toggle Light / Dark Mode (Press Shift+T)" aria-label="Toggle Light or Dark Mode">
-          <span id="theme-icon" class="pill-icon">☀️</span>
+          <span id="theme-icon" class="pill-icon" aria-hidden="true"></span>
           <span id="theme-text">light</span>
         </button>
         <button type="button" id="nav-batch-btn" class="glass-pill-btn" title="Batch Multi-URL Ingestion & Triage">
-          <span class="pill-icon">📦</span>
           <span>batch audit</span>
         </button>
         <button type="button" id="nav-history-btn" class="glass-pill-btn" title="Audit Session History & Diff Comparator">
-          <span class="pill-icon">⏱</span>
           <span id="history-badge-text">history (0)</span>
         </button>
         <button type="button" id="nav-benchmark-btn" class="glass-pill-btn" title="Run Local Adversarial Benchmark Suite">
-          <span class="pill-icon">⚡</span>
           <span>benchmark</span>
         </button>
         <div class="glass-pill hide-mobile" title="100% Offline Zero-Egress Forensics">
-          <span class="pill-icon">🛡️</span>
           <span>zero-egress</span>
         </div>
         <button type="button" id="nav-quick-focus-btn" class="glass-kbd-pill hide-mobile" title="Focus search bar (Press /)">
           <kbd class="kbd-key">/</kbd>
           <span>audit</span>
         </button>
-      </div>
+      </nav>
     </header>
 
     <!-- HERO STATEMENT -->
@@ -142,7 +139,7 @@
             spellcheck="false"
             required
           >
-          <button type="button" id="clear-input" class="clear-btn" aria-label="Clear input field" hidden>✕</button>
+          <button type="button" id="clear-input" class="clear-btn" aria-label="Clear input field" hidden>Clear</button>
           <button type="button" id="qr-trigger-btn" class="qr-action-btn" title="Quishing Scanner: Decode QR Code Image (or press Ctrl+V anywhere)">
             <svg class="qr-btn-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="3" width="7" height="7"></rect>
@@ -200,7 +197,6 @@
           <span id="prediction-pill" class="verdict-pill">UNKNOWN</span>
           <button type="button" id="copy-report-btn" class="action-btn" title="Copy audit summary to clipboard">
             <span>COPY AUDIT</span>
-            <span aria-hidden="true">📋</span>
           </button>
         </div>
       </div>
@@ -237,17 +233,17 @@
 
         <!-- Dissector Sub-Navigation Tabs -->
         <div class="dissector-subtabs" role="tablist" aria-label="Forensic Sub-views">
-          <button type="button" class="dissector-subtab active" data-subview="deconstruct" id="subtab-deconstruct">
-            <span>⌕ URI DECONSTRUCTOR</span>
+          <button type="button" role="tab" aria-selected="true" class="dissector-subtab active" data-subview="deconstruct" id="subtab-deconstruct">
+            <span>URI DECONSTRUCTOR</span>
           </button>
-          <button type="button" class="dissector-subtab" data-subview="homoglyph" id="subtab-homoglyph">
-            <span>⚯ UNICODE HOMOGLYPH MATRIX</span>
+          <button type="button" role="tab" aria-selected="false" class="dissector-subtab" data-subview="homoglyph" id="subtab-homoglyph">
+            <span>UNICODE HOMOGLYPH MATRIX</span>
           </button>
-          <button type="button" class="dissector-subtab" data-subview="mutation" id="subtab-mutation">
-            <span>⚗ WHAT-IF MUTATION LAB</span>
+          <button type="button" role="tab" aria-selected="false" class="dissector-subtab" data-subview="mutation" id="subtab-mutation">
+            <span>WHAT-IF MUTATION LAB</span>
           </button>
-          <button type="button" class="dissector-subtab" data-subview="entropy" id="subtab-entropy">
-            <span>∿ SHANNON ENTROPY WAVEFORM</span>
+          <button type="button" role="tab" aria-selected="false" class="dissector-subtab" data-subview="entropy" id="subtab-entropy">
+            <span>SHANNON ENTROPY WAVEFORM</span>
           </button>
         </div>
 
@@ -554,14 +550,14 @@
             <h3 class="graph-title">Visual Threat Surface &amp; Route Topology</h3>
           </div>
           <div class="graph-tabs" role="tablist" aria-label="Graph Analysis Views">
-            <button type="button" class="graph-tab active" data-view="radar" id="tab-radar">
-              <span>◈ RISK SURFACE RADAR</span>
+            <button type="button" role="tab" aria-selected="true" class="graph-tab active" data-view="radar" id="tab-radar">
+              <span>RISK SURFACE RADAR</span>
             </button>
-            <button type="button" class="graph-tab" data-view="topology" id="tab-topology">
-              <span>☍ TOPOLOGY ROUTE FLOW</span>
+            <button type="button" role="tab" aria-selected="false" class="graph-tab" data-view="topology" id="tab-topology">
+              <span>TOPOLOGY ROUTE FLOW</span>
             </button>
-            <button type="button" class="graph-tab" data-view="dual" id="tab-dual">
-              <span>▤ DUAL VIEW</span>
+            <button type="button" role="tab" aria-selected="false" class="graph-tab" data-view="dual" id="tab-dual">
+              <span>DUAL VIEW</span>
             </button>
           </div>
         </div>
@@ -591,7 +587,6 @@
               </div>
               <div class="route-verdict-box" id="route-verdict-box">
                 <div class="verdict-box-header">
-                  <span class="verdict-icon">☍</span>
                   <span class="verdict-box-title">TOPOLOGICAL ROUTE VERDICT</span>
                 </div>
                 <p id="route-summary-text" class="verdict-box-desc">Evaluating link route...</p>
@@ -623,12 +618,12 @@
             <h3 class="soc-ir-title">Automated SOC Defense &amp; Threat Ingestion Rules</h3>
           </div>
           <div class="soc-ir-tabs" role="tablist" aria-label="SOC Rule Formats">
-            <button type="button" class="soc-tab active" data-format="suricata">SURICATA IDS</button>
-            <button type="button" class="soc-tab" data-format="snort">SNORT 3</button>
-            <button type="button" class="soc-tab" data-format="pihole">PI-HOLE DNS</button>
-            <button type="button" class="soc-tab" data-format="hosts">/ETC/HOSTS</button>
-            <button type="button" class="soc-tab" data-format="stix">STIX 2.1 CTI</button>
-            <button type="button" class="soc-tab" data-format="sigma">SIGMA SIEM</button>
+            <button type="button" role="tab" aria-selected="true" class="soc-tab active" data-format="suricata">SURICATA IDS</button>
+            <button type="button" role="tab" aria-selected="false" class="soc-tab" data-format="snort">SNORT 3</button>
+            <button type="button" role="tab" aria-selected="false" class="soc-tab" data-format="pihole">PI-HOLE DNS</button>
+            <button type="button" role="tab" aria-selected="false" class="soc-tab" data-format="hosts">/ETC/HOSTS</button>
+            <button type="button" role="tab" aria-selected="false" class="soc-tab" data-format="stix">STIX 2.1 CTI</button>
+            <button type="button" role="tab" aria-selected="false" class="soc-tab" data-format="sigma">SIGMA SIEM</button>
           </div>
         </div>
 
@@ -677,7 +672,7 @@
 
       <!-- SECURITY CAVEAT -->
       <div class="caveat-banner">
-        <span class="caveat-glyph">⚠</span>
+        <span class="caveat-glyph" aria-hidden="true">NOTE</span>
         <p id="caveat" class="caveat-text">
           Zero-trust principle: ML estimation is an adversarial heuristic, not a guarantee. Inspect domain origin before submitting credentials.
         </p>
@@ -709,7 +704,7 @@
           <span class="section-tag-inline">QUISHING FORENSICS</span>
           <h3 id="quish-modal-title" class="quish-heading">OFFLINE QR VECTOR DECODER</h3>
         </div>
-        <button type="button" id="quish-close-btn" class="quish-close" aria-label="Close modal">✕</button>
+        <button type="button" id="quish-close-btn" class="quish-close" aria-label="Close modal">Close</button>
       </div>
 
       <p class="quish-explainer">
@@ -785,7 +780,7 @@
           <span class="section-tag-inline">BULK TRIAGE SYSTEM</span>
           <h3 id="batch-modal-title" class="batch-heading">BATCH LINK INGESTION &amp; THREAT MATRIX</h3>
         </div>
-        <button type="button" id="batch-close-btn" class="batch-close" aria-label="Close modal">✕</button>
+        <button type="button" id="batch-close-btn" class="batch-close" aria-label="Close modal">Close</button>
       </div>
 
       <p class="batch-explainer">
@@ -865,26 +860,26 @@
           </div>
 
           <div class="batch-legend-grid">
-            <div class="batch-legend-card danger" id="filter-danger-btn" role="button" tabindex="0">
+            <button type="button" class="batch-legend-card danger" id="filter-danger-btn">
               <span class="legend-card-title">DANGEROUS</span>
               <strong id="batch-count-danger" class="legend-card-count">0</strong>
               <span class="legend-card-sub">CRITICAL THREAT</span>
-            </div>
-            <div class="batch-legend-card warning" id="filter-warning-btn" role="button" tabindex="0">
+            </button>
+            <button type="button" class="batch-legend-card warning" id="filter-warning-btn">
               <span class="legend-card-title">WARNING</span>
               <strong id="batch-count-warning" class="legend-card-count">0</strong>
               <span class="legend-card-sub">ELEVATED ANOMALIES</span>
-            </div>
-            <div class="batch-legend-card caution" id="filter-caution-btn" role="button" tabindex="0">
+            </button>
+            <button type="button" class="batch-legend-card caution" id="filter-caution-btn">
               <span class="legend-card-title">CAUTION</span>
               <strong id="batch-count-caution" class="legend-card-count">0</strong>
               <span class="legend-card-sub">MODERATE / UNVERIFIED</span>
-            </div>
-            <div class="batch-legend-card safe" id="filter-safe-btn" role="button" tabindex="0">
+            </button>
+            <button type="button" class="batch-legend-card safe" id="filter-safe-btn">
               <span class="legend-card-title">SAFE</span>
               <strong id="batch-count-safe" class="legend-card-count">0</strong>
               <span class="legend-card-sub">BENIGN / VERIFIED</span>
-            </div>
+            </button>
           </div>
         </div>
 
@@ -938,7 +933,7 @@
           <span class="section-tag-inline">LOCAL ZERO-EGRESS CACHE</span>
           <h3 class="history-title">SESSION AUDIT LOG</h3>
         </div>
-        <button type="button" id="history-close-btn" class="batch-close" aria-label="Close history drawer">✕</button>
+        <button type="button" id="history-close-btn" class="batch-close" aria-label="Close history drawer">Close</button>
       </div>
 
       <div class="history-toolbar">
@@ -966,7 +961,7 @@
           <span class="section-tag-inline">DIFFERENTIAL FORENSICS</span>
           <h3 id="diff-modal-title" class="diff-title">SIDE-BY-SIDE AUDIT COMPARATOR</h3>
         </div>
-        <button type="button" id="diff-close-btn" class="batch-close" aria-label="Close diff modal">✕</button>
+        <button type="button" id="diff-close-btn" class="batch-close" aria-label="Close diff modal">Close</button>
       </div>
 
       <div class="diff-delta-banner">
@@ -1028,7 +1023,7 @@
           <span class="section-tag-inline">ADVERSARIAL BENCHMARK</span>
           <h3 id="benchmark-modal-title" class="batch-heading">ZERO-TRUST MODEL VALIDATION SUITE</h3>
         </div>
-        <button type="button" id="benchmark-close-btn" class="batch-close" aria-label="Close modal">✕</button>
+        <button type="button" id="benchmark-close-btn" class="batch-close" aria-label="Close modal">Close</button>
       </div>
       <p class="batch-explainer">
         Validates client-side and neural decision boundaries against 12 reference adversarial samples and benign anchors. Runs completely local with zero external egress.
@@ -1036,7 +1031,6 @@
       <div class="benchmark-controls-bar">
         <button type="button" id="run-benchmark-btn" class="submit-btn mini">
           <span>RUN VALIDATION SUITE</span>
-          <span class="btn-glyph">⚡</span>
         </button>
         <span id="benchmark-status" class="benchmark-status">AWAITING EXECUTION</span>
       </div>
